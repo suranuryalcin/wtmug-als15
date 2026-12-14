@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Masa Tenisi PWA</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="https://unpkg.com/peerjs@1.5.0/dist/peerjs.min.js"></script>
+  <script src="https://unpkg.com/qrcode@1.5.3/build/qrcode.min.js"></script>
+  <script src="https://unpkg.com/jsqr@1.4.0/dist/jsQR.js"></script>
+</head>
+<body>
+
+<!-- MENÜ EKRANI -->
+<div id="menu" class="screen active">
+  <h1>🏓 Masa Tenisi</h1>
+  <button id="btn-single">Tek Oyunculu (Bot)</button>
+  <button id="btn-host">Oda Kur (P2P)</button>
+  <button id="btn-join">Odaya Katıl (QR)</button>
+  <p id="sensor-status">Sensör durumu: bekleniyor...</p>
+</div>
+
+<!-- ODA KURMA EKRANI -->
+<div id="host-screen" class="screen">
+  <h2>Oda Kodu</h2>
+  <canvas id="qr-canvas"></canvas>
+  <p id="room-id-display"></p>
+  <p>Diğer oyuncu bu QR'ı okutsun...</p>
+  <button id="btn-cancel-host">İptal</button>
+</div>
+
+<!-- ODAYA KATILMA EKRANI -->
+<div id="join-screen" class="screen">
+  <h2>Odaya Katıl</h2>
+  <video id="qr-video" autoplay playsinline muted></video>
+  <p>veya kodu elle girin:</p>
+  <input id="room-input" placeholder="Oda ID">
+  <button id="btn-join-manual">Bağlan</button>
+  <button id="btn-cancel-join">İptal</button>
+</div>
+
+<!-- KALİBRASYON EKRANI -->
+<div id="calib-screen" class="screen">
+  <h2>Kalibrasyon</h2>
+  <p>Telefonu yatay tutun ve "Hazır"a basın.</p>
+  <button id="btn-calibrate">Sensörleri Kalibre Et & Başla</button>
+</div>
+
+<!-- OYUN EKRANI -->
+<div id="game-screen" class="screen">
+  <canvas id="game-canvas"></canvas>
+  <div id="hud">
+    <span id="score-you">0</span> - <span id="score-opp">0</span>
+  </div>
+  <div id="indicator">
+    <div id="racket-bar"></div>
+    <span id="tilt-info"></span>
+  </div>
+  <button id="btn-recalib">🎯 Kalibre</button>
+  <div id="toast"></div>
+</div>
+
+<!-- MAÇ SONU -->
+<div id="end-screen" class="screen">
+  <h2 id="end-title"></h2>
+  <button id="btn-replay">Tekrar Oyna</button>
+  <button id="btn-menu">Ana Menü</button>
+</div>
+
+<script src="js/audio.js"></script>
+<script src="js/sensors.js"></script>
+<script src="js/render.js"></script>
+<script src="js/bot.js"></script>
+<script src="js/game.js"></script>
+<script src="js/p2p.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
